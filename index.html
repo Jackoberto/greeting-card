@@ -14,11 +14,38 @@
   --night:#0b1633; --deep:#17306b; --glow:#ffb347; --frost:#e6f2ff; --berry:#e0525c; --holly:#3a9a6a;
   --ink:#f4f8ff; --muted:#a9bde6;
   --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif; --hand:'Caveat','Segoe Print',cursive;
+  --sky-top:#1f3a7a; --sky:var(--night); --panel:rgba(14,28,66,.78); --line:160,190,255; --field:rgba(8,16,40,.7);
+  --wire:#0a1230; --frame-a:#3b4d8a; --frame-b:#222f63; --ring:#0a1230;
+  --glass-a:#10224f; --glass-b:#1a3573; --light:255,179,71;
+  --title:#fff2cc; --text:#ffe6bd; --from:var(--glow); --hint:#27467e;
   color-scheme:dark;
+}
+/* Themes: colors here, canvas and bulb colors in THEMES in the script. The default is Winter night, above. */
+:root[data-theme=evergreen]{
+  --glow:#f2c14e; --frost:#e3f4e6; --berry:#c0392f; --ink:#f5fbf3; --muted:#a9cdb5;
+  --sky-top:#24583f; --sky:#0a2418; --panel:rgba(9,36,24,.82); --line:170,220,185; --field:rgba(4,20,13,.7);
+  --wire:#06170f; --frame-a:#8f2b2b; --frame-b:#5e1719; --ring:#06170f;
+  --glass-a:#10402b; --glass-b:#17573a; --light:242,193,78;
+  --title:#fff0c2; --text:#fbe7bd; --hint:#1f5a3e;
+}
+:root[data-theme=gingerbread]{
+  --glow:#ffc46b; --frost:#ffeeda; --berry:#c2334d; --ink:#fff6ea; --muted:#dcb894;
+  --sky-top:#7a4526; --sky:#2e170c; --panel:rgba(52,27,14,.85); --line:255,214,170; --field:rgba(32,15,7,.7);
+  --wire:#fff3e2; --frame-a:#f7ead9; --frame-b:#e3c7a6; --ring:#4a2614;
+  --glass-a:#4f2a16; --glass-b:#6e3c20; --light:255,196,107;
+  --title:#fff3e2; --text:#ffe3c2; --hint:#7a4526;
+}
+:root[data-theme=snowday]{
+  --glow:#b04a12; --frost:#1d4468; --berry:#c8323f; --ink:#16324f; --muted:#4a6785;
+  --sky-top:#5fa3da; --sky:#a9d2f0; --panel:rgba(255,255,255,.9); --line:40,90,140; --field:#fff;
+  --wire:#2c557c; --frame-a:#fff; --frame-b:#d8e6f2; --ring:#3f6d96;
+  --glass-a:#eaf5ff; --glass-b:#fff9ec; --light:255,190,110;
+  --title:#b3262f; --text:#24435f; --hint:#1d4468;
+  color-scheme:light;
 }
 *{box-sizing:border-box}
 html,body{height:100%;margin:0}
-body{background:radial-gradient(ellipse at 50% 0%,#1f3a7a 0%,var(--night) 70%);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+body{background:radial-gradient(ellipse at 50% 0%,var(--sky-top) 0%,var(--sky) 70%);color:var(--ink);font-family:var(--body);overflow-x:hidden}
 #snow{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
 main{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 16px}
 button{font:inherit;cursor:pointer}
@@ -33,19 +60,27 @@ button{font:inherit;cursor:pointer}
 
 <!-- Compose view -->
 <style>
-#compose{width:min(100%,460px);display:flex;flex-direction:column;gap:18px;padding:28px 24px;border-radius:22px;background:rgba(14,28,66,.78);border:1px solid rgba(160,190,255,.22);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#compose{width:min(100%,460px);display:flex;flex-direction:column;gap:18px;padding:28px 24px;border-radius:22px;background:var(--panel);border:1px solid rgba(var(--line),.22);box-shadow:0 20px 60px rgba(0,0,0,.45)}
 #compose h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,36px);margin:0;line-height:1.1;text-wrap:balance}
 #compose .sub{margin:0;color:var(--muted);line-height:1.5}
 .field{display:flex;flex-direction:column;gap:6px}
 .field label{font-weight:700;font-size:14px;color:var(--frost)}
 .field .count{font-weight:400;color:var(--muted);margin-left:6px}
-.field input,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(160,190,255,.3);background:rgba(8,16,40,.7);color:var(--ink);font:inherit;font-size:16px}
+.field input,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(var(--line),.3);background:var(--field);color:var(--ink);font:inherit;font-size:16px}
 .field textarea{min-height:130px;resize:vertical;line-height:1.45}
 .field input:focus,.field textarea:focus{border-color:var(--glow)}
 .row{display:flex;gap:10px;flex-wrap:wrap}
 .btn{padding:12px 18px;border-radius:999px;border:0;font-weight:700;font-size:16px;color:#fff;background:var(--berry);transition:transform .15s}
 .btn:hover{transform:translateY(-2px)}
-.btn.ghost{background:transparent;color:var(--frost);border:1px solid rgba(160,190,255,.4)}
+.btn.ghost{background:transparent;color:var(--frost);border:1px solid rgba(var(--line),.4)}
+#themes{border:0;margin:0;padding:0;min-width:0}
+#themes legend{padding:0;margin-bottom:6px;font-weight:700;font-size:14px;color:var(--frost)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swatch{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--line),.3);font-size:15px;cursor:pointer}
+.swatch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.swatch i{flex:none;width:24px;height:24px;border-radius:12px 12px 4px 4px;border:3px solid var(--a);background:var(--b)}
+.swatch:has(:checked){border-color:var(--glow);box-shadow:inset 0 0 0 1px var(--glow);font-weight:700}
+.swatch:has(:focus-visible){outline:3px solid var(--glow);outline-offset:3px}
 #linkbox{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(58,154,106,.18);border:1px solid rgba(58,154,106,.55)}
 #linkbox output{display:block;font-size:13px;word-break:break-all;max-height:4.6em;overflow:auto;color:var(--frost)}
 #linkbox .note{margin:0;font-size:13px;color:var(--muted)}
@@ -65,6 +100,15 @@ button{font:inherit;cursor:pointer}
     <label for="f-from">From</label>
     <input id="f-from" maxlength="40" value="" placeholder="Your name" autocomplete="off">
   </div>
+  <fieldset id="themes">
+    <legend>Theme</legend>
+    <div class="swatches">
+      <label class="swatch" style="--a:#3b4d8a;--b:#ffb347"><input type="radio" name="theme" id="th-night" value="night" checked><i></i>Winter night</label>
+      <label class="swatch" style="--a:#8f2b2b;--b:#17573a"><input type="radio" name="theme" id="th-evergreen" value="evergreen"><i></i>Evergreen</label>
+      <label class="swatch" style="--a:#f7ead9;--b:#6e3c20"><input type="radio" name="theme" id="th-gingerbread" value="gingerbread"><i></i>Gingerbread</label>
+      <label class="swatch" style="--a:#3f6d96;--b:#eaf5ff"><input type="radio" name="theme" id="th-snowday" value="snowday"><i></i>Snow day</label>
+    </div>
+  </fieldset>
   <div class="row">
     <button class="btn" id="b-link" type="button">Create link</button>
     <button class="btn ghost" id="b-preview" type="button">Preview card</button>
@@ -80,25 +124,27 @@ button{font:inherit;cursor:pointer}
 <style>
 #card{width:min(92vw,440px);display:flex;flex-direction:column;align-items:center;gap:16px}
 .garland{width:100%;height:56px;margin-bottom:-22px;position:relative;z-index:3;pointer-events:none;overflow:visible}
-.garland path{fill:none;stroke:#0a1230;stroke-width:2}
+.garland path{fill:none;stroke:var(--wire);stroke-width:2}
+.bulb rect{fill:var(--wire)}
 .bulb{transition:opacity .8s,filter .8s;opacity:.35;animation:twinkle 2.4s ease-in-out infinite}
 #card.open .bulb{opacity:1;filter:drop-shadow(0 0 6px currentColor)}
 @keyframes twinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
-.win{width:100%;padding:14px;border-radius:220px 220px 18px 18px;background:linear-gradient(160deg,#3b4d8a,#222f63);box-shadow:0 0 0 3px #0a1230,0 24px 70px rgba(0,0,0,.55),0 0 90px rgba(255,179,71,.18)}
-.glass{position:relative;height:min(66vh,540px);min-height:380px;border-radius:200px 200px 8px 8px;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,rgba(255,179,71,.55),transparent 62%),linear-gradient(#10224f,#1a3573);box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.win{width:100%;padding:14px;border-radius:220px 220px 18px 18px;background:linear-gradient(160deg,var(--frame-a),var(--frame-b));box-shadow:0 0 0 3px var(--ring),0 24px 70px rgba(0,0,0,.55),0 0 90px rgba(var(--light),.18)}
+.glass{position:relative;height:min(66vh,540px);min-height:380px;border-radius:200px 200px 8px 8px;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,rgba(var(--light),.55),transparent 62%),linear-gradient(var(--glass-a),var(--glass-b));box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
 .msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 30px 34px;text-align:center;overflow-y:auto}
-.msg h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,9vw,46px);line-height:1.05;margin:0;color:#fff2cc;text-shadow:0 0 22px rgba(255,179,71,.65);text-wrap:balance;overflow-wrap:anywhere}
-.msg p{font-family:var(--hand);font-weight:500;font-size:28px;line-height:1.22;margin:0;color:#ffe6bd;white-space:pre-wrap;overflow-wrap:anywhere;max-width:30ch}
+.msg h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,9vw,46px);line-height:1.05;margin:0;color:var(--title);text-shadow:0 0 22px rgba(var(--light),.65);text-wrap:balance;overflow-wrap:anywhere}
+.msg p{font-family:var(--hand);font-weight:500;font-size:28px;line-height:1.22;margin:0;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-width:30ch}
 .msg.long p{font-size:23px}
-.msg .from{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--glow)}
+.msg .from{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--from)}
 #card.open .msg h2{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
 @keyframes pop{from{transform:scale(.7);opacity:.2}to{transform:scale(1);opacity:1}}
 #frost{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity 1.3s ease;z-index:2}
 #frost.gone{opacity:0;pointer-events:none}
-.hint{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;text-align:center;pointer-events:none;color:#27467e;font-family:var(--display);font-weight:500;font-size:22px;padding:0 30px;transition:opacity .5s}
+.hint{position:absolute;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;text-align:center;pointer-events:none;color:var(--hint);font-family:var(--display);font-weight:500;font-size:22px;padding:0 30px;transition:opacity .5s}
 .hint.off{opacity:0}
 .hint small{display:block;font-family:var(--body);font-size:14px;margin-top:6px;opacity:.8}
 .actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+:root[data-theme=snowday] .actions .btn.ghost{background:rgba(255,255,255,.75)}
 </style>
 <section id="card" hidden>
   <svg class="garland" id="garland" viewBox="0 0 440 56" preserveAspectRatio="none" aria-hidden="true"></svg>
@@ -126,6 +172,21 @@ button{font:inherit;cursor:pointer}
   var $=function(i){return document.getElementById(i)};
   var reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 
+  /* ---------- themes ---------- */
+  // frost: top and bottom of the frosted pane; snow: flake color; bulbs: garland lights
+  var THEMES={
+    night:{frost:['205,228,255','236,246,255'],snow:'255,255,255',bulbs:['#ff6b6b','#ffd166','#7bdff2','#80ed99','#ffb347']},
+    evergreen:{frost:['214,240,224','240,250,243'],snow:'255,255,255',bulbs:['#ff5a4f','#ffd166','#fff4d6']},
+    gingerbread:{frost:['255,236,216','255,250,243'],snow:'255,243,226',bulbs:['#ff7d9c','#8fe3c0','#fff3e2','#ffd166']},
+    snowday:{frost:['178,212,240','208,230,248'],snow:'255,255,255',bulbs:['#d93a45','#2f9e63','#f0a020','#2f7fd0']}
+  };
+  var theme=THEMES.night;
+  function themeKey(k){return Object.prototype.hasOwnProperty.call(THEMES,k)?k:'night'}
+  function applyTheme(k){
+    k=themeKey(k);theme=THEMES[k];document.documentElement.setAttribute('data-theme',k);
+  }
+  function picked(){return document.querySelector('#themes input:checked').value}
+
   /* ---------- link encoding ---------- */
   function enc(o){
     var bytes=new TextEncoder().encode(JSON.stringify(o)),s='';
@@ -138,10 +199,10 @@ button{font:inherit;cursor:pointer}
       var s=atob(t),b=new Uint8Array(s.length);
       for(var i=0;i<s.length;i++)b[i]=s.charCodeAt(i);
       var o=JSON.parse(new TextDecoder().decode(b));
-      return {t:String(o.t||'').slice(0,50),m:String(o.m||'').slice(0,300),f:String(o.f||'').slice(0,40)};
+      return {t:String(o.t||'').slice(0,50),m:String(o.m||'').slice(0,300),f:String(o.f||'').slice(0,40),k:themeKey(o.k)};
     }catch(e){return null}
   }
-  function current(){return {t:$('f-title').value.trim(),m:$('f-msg').value.trim(),f:$('f-from').value.trim()}}
+  function current(){return {t:$('f-title').value.trim(),m:$('f-msg').value.trim(),f:$('f-from').value.trim(),k:picked()}}
 
   /* ---------- compose ---------- */
   function counts(){
@@ -150,6 +211,11 @@ button{font:inherit;cursor:pointer}
   }
   ['f-title','f-msg'].forEach(function(i){$(i).addEventListener('input',counts)});
   counts();
+
+  $('themes').addEventListener('change',function(){
+    applyTheme(picked());
+    $('linkbox').hidden=true; // a link made earlier still carries the old theme
+  });
 
   $('b-link').addEventListener('click',function(){
     var d=current();
@@ -179,9 +245,11 @@ button{font:inherit;cursor:pointer}
   var previewing=false;
   function showCompose(){
     $('card').hidden=true;$('compose').hidden=false;previewing=false;
+    applyTheme(picked());
   }
   function showCard(d,isPreview){
     previewing=!!isPreview;
+    applyTheme(d.k);
     $('compose').hidden=true;$('card').hidden=false;
     $('card').classList.remove('open');
     $('v-title').textContent=d.t||'Merry Christmas!';
@@ -211,12 +279,12 @@ button{font:inherit;cursor:pointer}
 
   /* ---------- garland ---------- */
   function buildGarland(){
-    var g=$('garland'),cols=['#ff6b6b','#ffd166','#7bdff2','#80ed99','#ffb347'],n=9,html='';
+    var g=$('garland'),cols=theme.bulbs,n=9,html='';
     html+='<path d="M10 14 Q220 66 430 14"/>';
     for(var i=0;i<n;i++){
       var t=(i+.5)/n,x=(1-t)*(1-t)*10+2*(1-t)*t*220+t*t*430,y=(1-t)*(1-t)*14+2*(1-t)*t*66+t*t*14;
       var c=cols[i%cols.length];
-      html+='<g class="bulb" style="color:'+c+';animation-delay:'+(i*.27)+'s;transform-origin:'+x+'px '+(y+8)+'px"><rect x="'+(x-2)+'" y="'+(y-3)+'" width="4" height="5" fill="#0a1230"/><ellipse cx="'+x+'" cy="'+(y+8)+'" rx="5" ry="7" fill="'+c+'"/></g>';
+      html+='<g class="bulb" style="color:'+c+';animation-delay:'+(i*.27)+'s;transform-origin:'+x+'px '+(y+8)+'px"><rect x="'+(x-2)+'" y="'+(y-3)+'" width="4" height="5"/><ellipse cx="'+x+'" cy="'+(y+8)+'" rx="5" ry="7" fill="'+c+'"/></g>';
     }
     g.innerHTML=html;
   }
@@ -231,7 +299,7 @@ button{font:inherit;cursor:pointer}
     fx.setTransform(dpr,0,0,dpr,0,0);
     fx.globalCompositeOperation='source-over';
     var g=fx.createLinearGradient(0,0,0,fh);
-    g.addColorStop(0,'rgba(205,228,255,.985)');g.addColorStop(1,'rgba(236,246,255,.985)');
+    g.addColorStop(0,'rgba('+theme.frost[0]+',.985)');g.addColorStop(1,'rgba('+theme.frost[1]+',.985)');
     fx.fillStyle=g;fx.fillRect(0,0,fw,fh);
     var i,k;
     for(i=0;i<1100;i++){
@@ -315,7 +383,7 @@ button{font:inherit;cursor:pointer}
   for(var i=0;i<130;i++)flakes.push({x:rnd(0,1),y:rnd(0,1),r:rnd(.8,3.2),s:rnd(.25,.9),p:rnd(0,6.28)});
   function frame(t){
     sx.clearRect(0,0,W,H);
-    sx.fillStyle='rgba(255,255,255,.85)';
+    sx.fillStyle='rgba('+theme.snow+',.85)';
     for(var i=0;i<flakes.length;i++){
       var f=flakes[i];
       if(!reduce){f.y+=f.s*.0016*(f.r+1);f.x+=Math.sin(t/1500+f.p)*.0003;if(f.y>1.02){f.y=-.02;f.x=Math.random()}}
