@@ -1,0 +1,33 @@
+/* Christmas themes. Winter night is the default; the others override it.
+   The data-theme names are stored in card links, so never rename or remove one. */
+:root{
+  --glow:#ffb347; --label:#e6f2ff; --accent:#e0525c; --ink:#f4f8ff; --muted:#a9bde6;
+  --sky-top:#1f3a7a; --sky:#0b1633; --panel:rgba(14,28,66,.78); --line:160,190,255; --field:rgba(8,16,40,.7);
+  --wire:#0a1230; --frame-a:#3b4d8a; --frame-b:#222f63; --ring:#0a1230;
+  --glass-a:#10224f; --glass-b:#1a3573; --light:255,179,71;
+  --title:#fff2cc; --text:#ffe6bd; --hint:#27467e;
+  color-scheme:dark;
+}
+:root[data-theme=evergreen]{
+  --glow:#f2c14e; --label:#e3f4e6; --accent:#c0392f; --ink:#f5fbf3; --muted:#a9cdb5;
+  --sky-top:#24583f; --sky:#0a2418; --panel:rgba(9,36,24,.82); --line:170,220,185; --field:rgba(4,20,13,.7);
+  --wire:#06170f; --frame-a:#8f2b2b; --frame-b:#5e1719; --ring:#06170f;
+  --glass-a:#10402b; --glass-b:#17573a; --light:242,193,78;
+  --title:#fff0c2; --text:#fbe7bd; --hint:#1f5a3e;
+}
+:root[data-theme=gingerbread]{
+  --glow:#ffc46b; --label:#ffeeda; --accent:#c2334d; --ink:#fff6ea; --muted:#dcb894;
+  --sky-top:#7a4526; --sky:#2e170c; --panel:rgba(52,27,14,.85); --line:255,214,170; --field:rgba(32,15,7,.7);
+  --wire:#fff3e2; --frame-a:#f7ead9; --frame-b:#e3c7a6; --ring:#4a2614;
+  --glass-a:#4f2a16; --glass-b:#6e3c20; --light:255,196,107;
+  --title:#fff3e2; --text:#ffe3c2; --hint:#7a4526;
+}
+:root[data-theme=snowday]{
+  --glow:#b04a12; --label:#1d4468; --accent:#c8323f; --ink:#16324f; --muted:#4a6785;
+  --sky-top:#5fa3da; --sky:#a9d2f0; --panel:rgba(255,255,255,.9); --line:40,90,140; --field:#fff;
+  --wire:#2c557c; --frame-a:#fff; --frame-b:#d8e6f2; --ring:#3f6d96;
+  --glass-a:#eaf5ff; --glass-b:#fff9ec; --light:255,190,110;
+  --title:#b3262f; --text:#24435f; --hint:#1d4468;
+  --ghost:rgba(255,255,255,.75);
+  color-scheme:light;
+}

@@ -1,0 +1,33 @@
+/* Halloween themes. Haunted night is the default; the others override it.
+   The data-theme names are stored in card links, so never rename or remove one. */
+:root{
+  --glow:#ff9a3c; --label:#efe6ff; --accent:#c4501a; --ink:#f8f4ff; --muted:#b9a8d9;
+  --sky-top:#4a2a78; --sky:#150b26; --panel:rgba(30,16,54,.82); --line:196,166,255; --field:rgba(14,7,28,.7);
+  --wire:#0c0616; --frame-a:#5a4385; --frame-b:#33224f; --ring:#0c0616;
+  --glass-a:#2a1548; --glass-b:#47236e; --light:255,140,50;
+  --title:#ffd9a8; --text:#ffe9d2; --hint:#43306b;
+  color-scheme:dark;
+}
+:root[data-theme=pumpkin]{
+  --glow:#ffb52e; --label:#ffeeda; --accent:#b8480f; --ink:#fff6ea; --muted:#e0b48c;
+  --sky-top:#8a3d10; --sky:#2a1006; --panel:rgba(50,21,8,.85); --line:255,190,130; --field:rgba(30,12,4,.7);
+  --wire:#1c0a03; --frame-a:#e8792a; --frame-b:#b04c10; --ring:#2a1006;
+  --glass-a:#3d1908; --glass-b:#64290c; --light:255,170,50;
+  --title:#ffd98a; --text:#ffe8cc; --hint:#7a3510;
+}
+:root[data-theme=brew]{
+  --glow:#b6f04a; --label:#eaffd8; --accent:#7a3fb0; --ink:#f4fff0; --muted:#a8c99a;
+  --sky-top:#2f6a34; --sky:#0b1f12; --panel:rgba(12,34,20,.84); --line:170,230,140; --field:rgba(5,18,10,.7);
+  --wire:#06120a; --frame-a:#5a3a80; --frame-b:#38205a; --ring:#0a1810;
+  --glass-a:#123a1e; --glass-b:#1f5a2a; --light:160,240,80;
+  --title:#dcff9e; --text:#eaffd8; --hint:#24552c;
+}
+:root[data-theme=candy]{
+  --glow:#b8430a; --label:#5a2a10; --accent:#c2410c; --ink:#43200f; --muted:#80543a;
+  --sky-top:#ffb054; --sky:#ffe3a8; --panel:rgba(255,252,244,.92); --line:190,110,40; --field:#fff;
+  --wire:#6b3414; --frame-a:#fff; --frame-b:#ffe9c4; --ring:#d9731a;
+  --glass-a:#fff8e6; --glass-b:#ffedc9; --light:255,170,80;
+  --title:#b8430a; --text:#5a2a10; --hint:#6b3414;
+  --ghost:rgba(255,255,255,.75);
+  color-scheme:light;
+}

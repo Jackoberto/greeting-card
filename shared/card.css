@@ -1,0 +1,66 @@
+/* Layout shared by every occasion. Colors come from each occasion's themes.css. */
+:root{
+  --display:'Fredoka','Trebuchet MS',sans-serif; --body:'Nunito','Segoe UI',sans-serif; --hand:'Caveat','Segoe Print',cursive;
+  --from:var(--glow); --ghost:transparent;
+}
+*{box-sizing:border-box}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(ellipse at 50% 0%,var(--sky-top) 0%,var(--sky) 70%);color:var(--ink);font-family:var(--body);overflow-x:hidden}
+#sky{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:0}
+main{position:relative;z-index:1;min-height:100%;display:flex;align-items:center;justify-content:center;padding:24px 16px}
+button{font:inherit;cursor:pointer}
+:focus-visible{outline:3px solid var(--glow);outline-offset:3px}
+[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+/* Compose view */
+#compose{width:min(100%,460px);display:flex;flex-direction:column;gap:18px;padding:28px 24px;border-radius:22px;background:var(--panel);border:1px solid rgba(var(--line),.22);box-shadow:0 20px 60px rgba(0,0,0,.45)}
+#compose h1{font-family:var(--display);font-weight:700;font-size:clamp(28px,7vw,36px);margin:0;line-height:1.1;text-wrap:balance}
+#compose .all{align-self:flex-start;margin-bottom:-8px;color:var(--muted);font-size:14px;font-weight:700}
+#compose .all:hover{color:var(--ink)}
+#compose .sub{margin:0;color:var(--muted);line-height:1.5}
+.field{display:flex;flex-direction:column;gap:6px}
+.field label{font-weight:700;font-size:14px;color:var(--label)}
+.field .count{font-weight:400;color:var(--muted);margin-left:6px}
+.field input,.field textarea{width:100%;padding:12px 14px;border-radius:12px;border:1px solid rgba(var(--line),.3);background:var(--field);color:var(--ink);font:inherit;font-size:16px}
+.field textarea{min-height:130px;resize:vertical;line-height:1.45}
+.field input:focus,.field textarea:focus{border-color:var(--glow)}
+.row{display:flex;gap:10px;flex-wrap:wrap}
+.btn{padding:12px 18px;border-radius:999px;border:0;font-weight:700;font-size:16px;color:#fff;background:var(--accent);transition:transform .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn.ghost{background:var(--ghost);color:var(--label);border:1px solid rgba(var(--line),.4)}
+#themes{border:0;margin:0;padding:0;min-width:0}
+#themes legend{padding:0;margin-bottom:6px;font-weight:700;font-size:14px;color:var(--label)}
+.swatches{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.swatch{position:relative;display:flex;align-items:center;gap:10px;padding:10px 12px;border-radius:12px;border:1px solid rgba(var(--line),.3);font-size:15px;cursor:pointer}
+.swatch input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.swatch i{flex:none;width:24px;height:24px;border-radius:12px 12px 4px 4px;border:3px solid var(--a);background:var(--b)}
+.swatch:has(:checked){border-color:var(--glow);box-shadow:inset 0 0 0 1px var(--glow);font-weight:700}
+.swatch:has(:focus-visible){outline:3px solid var(--glow);outline-offset:3px}
+#linkbox{display:flex;flex-direction:column;gap:8px;padding:14px;border-radius:14px;background:rgba(58,154,106,.18);border:1px solid rgba(58,154,106,.55)}
+#linkbox output{display:block;font-size:13px;word-break:break-all;max-height:4.6em;overflow:auto;color:var(--label)}
+#linkbox .note{margin:0;font-size:13px;color:var(--muted)}
+
+/* Card view */
+#card{width:min(92vw,440px);display:flex;flex-direction:column;align-items:center;gap:16px}
+.garland{width:100%;height:56px;margin-bottom:-22px;position:relative;z-index:3;pointer-events:none;overflow:visible}
+.garland path{fill:none;stroke:var(--wire);stroke-width:2}
+.bulb rect{fill:var(--wire)}
+.bulb{transition:opacity .8s,filter .8s;opacity:.35;animation:twinkle 2.4s ease-in-out infinite}
+#card.open .bulb{opacity:1;filter:drop-shadow(0 0 6px currentColor)}
+@keyframes twinkle{0%,100%{transform:scale(1)}50%{transform:scale(1.18)}}
+.win{width:100%;padding:14px;border-radius:220px 220px 18px 18px;background:linear-gradient(160deg,var(--frame-a),var(--frame-b));box-shadow:0 0 0 3px var(--ring),0 24px 70px rgba(0,0,0,.55),0 0 90px rgba(var(--light),.18)}
+.glass{position:relative;height:min(66vh,540px);min-height:380px;border-radius:200px 200px 8px 8px;overflow:hidden;background:radial-gradient(ellipse at 50% 105%,rgba(var(--light),.55),transparent 62%),linear-gradient(var(--glass-a),var(--glass-b));box-shadow:inset 0 0 40px rgba(0,0,0,.5)}
+.msg{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;padding:70px 30px 34px;text-align:center;overflow-y:auto}
+.msg h2{font-family:var(--display);font-weight:700;font-size:clamp(32px,9vw,46px);line-height:1.05;margin:0;color:var(--title);text-shadow:0 0 22px rgba(var(--light),.65);text-wrap:balance;overflow-wrap:anywhere}
+.msg p{font-family:var(--hand);font-weight:500;font-size:28px;line-height:1.22;margin:0;color:var(--text);white-space:pre-wrap;overflow-wrap:anywhere;max-width:30ch}
+.msg.long p{font-size:23px}
+.msg .from{font-family:var(--hand);font-weight:700;font-size:28px;color:var(--from)}
+#card.open .msg h2{animation:pop .7s cubic-bezier(.2,1.6,.4,1) both}
+@keyframes pop{from{transform:scale(.7);opacity:.2}to{transform:scale(1);opacity:1}}
+#cover{position:absolute;inset:0;width:100%;height:100%;touch-action:none;cursor:crosshair;transition:opacity 1.3s ease;z-index:2}
+#cover.gone{opacity:0;pointer-events:none}
+.hint{position:absolute;text-wrap:balance;left:0;right:0;top:50%;transform:translateY(-50%);z-index:3;text-align:center;pointer-events:none;color:var(--hint);font-family:var(--display);font-weight:500;font-size:22px;padding:0 30px;transition:opacity .5s}
+.hint.off{opacity:0}
+.hint small{display:block;font-family:var(--body);font-size:14px;margin-top:6px;opacity:.8}
+.actions{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
