@@ -1,0 +1,33 @@
+/* Birthday themes. Balloon party is the default; the others override it.
+   The data-theme names are stored in card links, so never rename or remove one. */
+:root{
+  --glow:#ffd04f; --label:#e2f7fa; --accent:#c9433a; --ink:#f3fcfd; --muted:#a3cdd6;
+  --sky-top:#1f8299; --sky:#0c3444; --panel:rgba(9,48,62,.86); --line:150,220,230; --field:rgba(4,28,38,.7);
+  --wire:#f3fcfd; --frame-a:#ff8a7a; --frame-b:#d9534a; --ring:#07232e;
+  --glass-a:#0f4a60; --glass-b:#14607a; --light:255,208,79;
+  --title:#ffe9a8; --text:#f1fbf6; --hint:#8a3a2e;
+  color-scheme:dark;
+}
+:root[data-theme=strawberry]{
+  --glow:#c22a5e; --label:#6b1a38; --accent:#c92f63; --ink:#4a1428; --muted:#8c4a62;
+  --sky-top:#ff9dbb; --sky:#ffdbe6; --panel:rgba(255,250,252,.93); --line:200,80,120; --field:#fff;
+  --wire:#a32450; --frame-a:#f0608e; --frame-b:#d23a6c; --ring:#8f1d45;
+  --glass-a:#fff5f8; --glass-b:#ffeaf0; --light:255,160,130;
+  --title:#c22a5e; --text:#5c1c34; --hint:#7a1a40;
+  --ghost:rgba(255,255,255,.75);
+  color-scheme:light;
+}
+:root[data-theme=chocolate]{
+  --glow:#f7b3c5; --label:#ffeee2; --accent:#b23a5e; --ink:#fff6ef; --muted:#d3aa98;
+  --sky-top:#6b3b2b; --sky:#25120c; --panel:rgba(46,23,16,.88); --line:240,190,170; --field:rgba(26,12,8,.7);
+  --wire:#fff1dc; --frame-a:#f7bccb; --frame-b:#e08fa6; --ring:#1d0d08;
+  --glass-a:#38190f; --glass-b:#53291c; --light:247,160,180;
+  --title:#ffd3de; --text:#ffeee2; --hint:#5c2a18;
+}
+:root[data-theme=gold]{
+  --glow:#f0cc74; --label:#f7efdc; --accent:#8c6618; --ink:#fbf7ec; --muted:#beb59f;
+  --sky-top:#35343c; --sky:#0e0e11; --panel:rgba(22,22,27,.9); --line:217,180,95; --field:rgba(8,8,10,.7);
+  --wire:#d9ab47; --frame-a:#f0cc74; --frame-b:#a67c2a; --ring:#050506;
+  --glass-a:#17171b; --glass-b:#25242b; --light:217,171,71;
+  --title:#f7dc95; --text:#f7efdc; --hint:#5a4210;
+}
