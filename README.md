@@ -1,4 +1,4 @@
-# Window cards
+# Greeting cards
 
 A small greeting card maker for Christmas, Halloween and birthdays. Write a note, pick a theme and send the link. Whoever opens it wipes a window clean to read the card.
 
