@@ -30,3 +30,7 @@ To add one, edit three places in `index.html`:
 Everything is in `index.html`, in plain HTML, CSS and JavaScript with no build step. Clone the repo and open the file in a browser. The fonts come from Google Fonts, with system fonts as a fallback.
 
 The site is hosted on GitHub Pages from the `main` branch.
+
+## License
+
+[MIT](LICENSE)
